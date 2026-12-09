@@ -1,0 +1,160 @@
+@layer utilities {
+  a,
+  button {
+    cursor: pointer;
+  }
+
+  .box-shadow {
+    box-shadow: 0 7px 29px 0 rgba(100, 100, 111, 0.2);
+  }
+
+  // container sizes
+
+  .max_screen_width {
+    max-width: 1600px;
+    width: 100%;
+    margin-inline: auto;
+  }
+
+  .max_width {
+    max-width: 100%;
+    width: 100%;
+    margin-inline: auto;
+    padding-inline: 1rem;
+
+    @media (min-width: 768px) {
+      /* md */
+      max-width: 720px;
+    }
+
+    @media (min-width: 1024px) {
+      /* lg */
+      max-width: 960px;
+      padding-inline: 0;
+    }
+
+    @media (min-width: 1280px) {
+      /* xl */
+      max-width: 1140px;
+      padding-inline: 0;
+    }
+
+    @media (min-width: 1536px) {
+      /* 2xl */
+      max-width: 1320px;
+      padding-inline: 0;
+    }
+
+    @media (min-width: 1920px) {
+      /* 3xl */
+      max-width: 1440px;
+      padding-inline: 0;
+    }
+  }
+
+  .hide-scroll::-webkit-scrollbar {
+    display: none;
+  }
+  .hide-scroll {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+$ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+// every page image zooms gently on hover; wrap it in `.zoom` (overflow hidden box)
+.zoom {
+  overflow: hidden;
+  img {
+    transition: transform 0.7s $ease-out;
+  }
+}
+
+@media (hover: hover) {
+  .zoom:hover img {
+    transform: scale(1.06);
+  }
+}
+
+// small lift on pill buttons (from the design)
+.pill {
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 24px rgba(26, 27, 26, 0.18);
+  }
+}
+
+.fld:focus-within {
+  border-color: var(--gold) !important;
+  background: #fff !important;
+}
+
+// page-wide entrance motion: soft fade-up on scroll (see ScrollReveal.tsx)
+@keyframes fx-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.fx-ready:not(.fx-in) {
+  opacity: 0;
+}
+
+.fx-in {
+  animation: fx-fade-up 0.9s $ease-out calc(var(--fx-i, 0) * 0.12s) backwards;
+}
+
+// Reveal wrapper: children fade up one after another
+.reveal-ready > * {
+  opacity: 0;
+}
+
+.reveal-ready.is-visible > * {
+  animation: fx-fade-up 0.9s $ease-out backwards;
+  opacity: 1;
+  @for $i from 1 through 8 {
+    &:nth-child(#{$i}) {
+      animation-delay: #{($i - 1) * 0.1s};
+    }
+  }
+}
+
+// hero on load: text lines rise one after another, photo settles from a slight zoom
+@keyframes hero-zoom {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.hero-stagger > * {
+  animation: fx-fade-up 0.9s $ease-out backwards;
+  @for $i from 1 through 5 {
+    &:nth-child(#{$i}) {
+      animation-delay: #{0.1s + $i * 0.12s};
+    }
+  }
+}
+
+.hero-image {
+  animation: hero-zoom 1.8s $ease-out backwards;
+}
+
+
+// design icons are thin line icons (1.5 stroke); lucide ships with 2
+main svg[stroke-width="2"],
+footer svg[stroke-width="2"],
+nav svg[stroke-width="2"] {
+  stroke-width: 1.5;
+}
