@@ -30,7 +30,7 @@ const BookDirectSection: React.FC<BookDirectProps> = ({ image, eyebrow, title, i
                 key={item.title}
                 className="group pointer-events-auto cursor-default rounded-2xl md:rounded-[20px] bg-white/8 border border-white/16 p-3.5 md:p-[22px] flex max-md:items-center md:flex-col gap-3.5 md:gap-2 backdrop-blur-[2px] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-white/14 hover:border-gold/70 hover:-translate-y-1.5 hover:shadow-[0_24px_50px_rgba(0,0,0,0.35)]"
               >
-                <span className="text-gold text-xl shrink-0 transition-transform duration-500 group-hover:scale-125 group-hover:rotate-[-10deg]">{item.icon}</span>
+                <span className="self-start max-md:self-center text-gold text-xl shrink-0 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1 group-hover:drop-shadow-[0_0_10px_rgba(212,175,55,0.75)]">{item.icon}</span>
                 <span className="flex flex-col md:gap-2">
                   <b className="font-primary font-normal text-lg md:text-[21px]">{item.title}</b>
                   <span className="text-sm md:text-[15px] text-white/85">

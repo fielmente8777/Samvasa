@@ -12,11 +12,10 @@ export const contact = {
   waText,
   bookVilla: "https://bookingengine.stayflexi.com/?hotel_id=32905",
   bookCity: "https://bookingengine.stayflexi.com/?hotel_id=32906",
-  // TODO: set the Eazotel CRM domain / hId for Samvasa before going live
-  // formDomain: "",
+
+  // formDomain: "Samvasa",
   formDomain: "testmulti", //for testing
   formHid: "",
-  // formHid: "",
 };
 
 interface data_Type {
