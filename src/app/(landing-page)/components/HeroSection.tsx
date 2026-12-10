@@ -1,4 +1,5 @@
 import EnquiryForm from "@/components/forms/EnquiryForm";
+import HeroSlider from "@/components/HeroSlider";
 import { Container, Section } from "@/components/sectionComponants";
 import { contact } from "@/utils/constent";
 import Image from "next/image";
@@ -11,15 +12,15 @@ type HeroProps = typeof landingPageData.hero;
 const iconBtn =
   "pill w-11 h-11 md:w-12 md:h-12 rounded-full border border-white/40 text-white flex items-center justify-center";
 
-const HeroSection: React.FC<HeroProps> = ({ image, alt, logo, eyebrow, title, description, bookUrl, chips }) => {
+const HeroSection: React.FC<HeroProps> = ({ slides, logo, eyebrow, title, description, bookUrl, chips }) => {
   return (
     <Section defaultPadding={false} className="px-2 md:px-4 pt-2 md:pt-4">
       {/* full-bleed rounded banner, like the design */}
       <header className="relative rounded-3xl md:rounded-[32px] overflow-hidden text-white min-h-[600px] md:min-h-[720px] lg:min-h-[780px] flex flex-col">
-        <Image src={image} alt={alt} fill priority sizes="100vw" className="hero-image object-cover" />
+        <HeroSlider slides={slides} />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-[linear-gradient(180deg,rgba(17,17,17,.62)_0%,rgba(17,17,17,.18)_38%,rgba(17,17,17,.30)_62%,rgba(17,17,17,.86)_100%)]"
+          className="absolute inset-0 pointer-events-none bg-[linear-gradient(180deg,rgba(17,17,17,.62)_0%,rgba(17,17,17,.18)_38%,rgba(17,17,17,.30)_62%,rgba(17,17,17,.86)_100%)]"
         />
 
         {/* top bar: call + WhatsApp | logo | Book Now */}

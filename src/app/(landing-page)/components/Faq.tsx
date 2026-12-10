@@ -25,9 +25,9 @@ const Faq: React.FC<FaqProps> = ({ eyebrow, title, description, contacts, items 
               href={c.link}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-3 min-h-11 text-[15px] md:text-base text-dark hover:text-green transition-colors"
+              className="group inline-flex items-center gap-3 min-h-11 text-[15px] md:text-base text-dark hover:text-green transition-colors"
             >
-              <span className="w-10 h-10 rounded-full bg-background2 text-gold flex items-center justify-center">{c.icon}</span>
+              <span className="w-10 h-10 rounded-full bg-background2 text-gold flex items-center justify-center transition-all duration-300 group-hover:bg-dark group-hover:text-gold group-hover:scale-110 group-hover:rotate-[-8deg]">{c.icon}</span>
               {c.label}
             </Link>
           ))}

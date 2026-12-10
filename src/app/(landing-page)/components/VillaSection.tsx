@@ -53,7 +53,7 @@ const VillaSection: React.FC<VillaProps> = ({
         </div>
       </div>
       <div className="flex flex-col gap-6">
-        <Gallery title={galleryTitle} categories={gallery} />
+        <Gallery id="villa-gallery" title={galleryTitle} categories={gallery} />
         {buttons("md:hidden flex flex-col gap-2.5")}
       </div>
     </SectionWithContainer>

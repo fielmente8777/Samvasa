@@ -21,12 +21,15 @@ const PackagesSection: React.FC<PackagesProps> = ({ eyebrow, title, description,
     {/* desktop: cards */}
     <div className="max-md:hidden grid grid-cols-2 lg:grid-cols-4 gap-[18px]">
       {items.map((item) => (
-        <article key={item.title} className="bg-background2 rounded-3xl px-[26px] py-[30px] flex flex-col gap-3">
-          <span className={`${iconCircle} w-[54px] h-[54px] mb-1.5`}>{item.icon}</span>
+        <article
+          key={item.title}
+          className="group relative bg-background2 rounded-3xl px-[26px] py-[30px] flex flex-col gap-3 border border-transparent transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-2.5 hover:border-gold/40 hover:shadow-[0_30px_60px_rgba(26,27,26,0.14)]"
+        >
+          <span className={`${iconCircle} w-[54px] h-[54px] mb-1.5 transition-all duration-500 group-hover:bg-gold group-hover:text-dark group-hover:scale-110 group-hover:rotate-[-8deg]`}>{item.icon}</span>
           <p className="text-xs uppercase tracking-[0.22em] font-semibold text-green">{item.tag}</p>
           <h3 className="font-primary text-[27px] text-dark">{item.title}</h3>
           <p className="text-base flex-1">{item.text}</p>
-          <LinkButton href={item.link} label="Get a quote" whatsAppIcon className={`${btnStyles.outlineSoft} w-full! mt-1.5 font-medium`} />
+          <LinkButton href={item.link} label="Get a quote" whatsAppIcon className={`${btnStyles.outlineSoft} w-full! mt-1.5 font-medium group-hover:bg-dark group-hover:border-dark group-hover:text-white!`} />
         </article>
       ))}
     </div>
@@ -39,7 +42,7 @@ const PackagesSection: React.FC<PackagesProps> = ({ eyebrow, title, description,
           href={item.link}
           target="_blank"
           rel="noreferrer"
-          className="flex items-center gap-3.5 p-4 rounded-[20px] bg-background2 text-text"
+          className="flex items-center gap-3.5 p-4 rounded-[20px] bg-background2 text-text transition-transform active:scale-[0.98]"
         >
           <span className={`${iconCircle} w-[50px] h-[50px]`}>{item.icon}</span>
           <span className="flex-1 min-w-0">

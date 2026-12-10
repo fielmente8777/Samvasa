@@ -50,8 +50,11 @@ const CitySection: React.FC<CityProps> = ({
             <p className="mb-3 text-[11px] md:text-[13px] uppercase tracking-[0.22em] font-semibold text-green">{staysForTitle}</p>
             <ul className="flex flex-wrap gap-2">
               {staysFor.map((s) => (
-                <li key={s.text} className="inline-flex items-center gap-2 rounded-full border border-dark/14 px-4 py-2 text-sm md:text-[15px] text-dark">
-                  <span className="text-gold">{s.icon}</span>
+                <li
+                  key={s.text}
+                  className="group inline-flex items-center gap-2 rounded-full border border-dark/14 px-4 py-2 text-sm md:text-[15px] text-dark cursor-default transition-all duration-300 hover:bg-dark hover:border-dark hover:text-white hover:-translate-y-0.5 hover:shadow-[0_8px_18px_rgba(26,27,26,0.18)]"
+                >
+                  <span className="text-gold transition-transform duration-300 group-hover:scale-125 group-hover:rotate-[-8deg]">{s.icon}</span>
                   {s.text}
                 </li>
               ))}
@@ -66,7 +69,7 @@ const CitySection: React.FC<CityProps> = ({
         </div>
       </div>
       <div className="flex flex-col gap-6">
-        <Gallery title={galleryTitle} titleMobile="Gallery · City Edition" categories={gallery} />
+        <Gallery id="city-gallery" title={galleryTitle} titleMobile="Gallery · City Edition" categories={gallery} />
         {buttons("md:hidden flex flex-col gap-2.5")}
       </div>
     </SectionWithContainer>

@@ -22,12 +22,12 @@ const StaysSection: React.FC<StaysProps> = ({ eyebrow, title, description, descr
       {cards.map((card) => (
         <article
           key={card.name}
-          className="bg-background2 rounded-3xl md:rounded-[28px] overflow-hidden flex flex-col shadow-[0_20px_60px_rgba(26,27,26,0.07)]"
+          className="group/card bg-background2 rounded-3xl md:rounded-[28px] overflow-hidden flex flex-col shadow-[0_20px_60px_rgba(26,27,26,0.07)] transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-2 hover:shadow-[0_34px_80px_rgba(26,27,26,0.16)]"
         >
           <div className="relative h-60 md:h-80 lg:h-[380px]">
             <ZoomImage src={card.image} alt={card.name} className="absolute! inset-0" />
             {/* location label over the photo */}
-            <span className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full bg-white/92 px-4 py-2 text-sm text-dark">
+            <span className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full bg-white/92 px-4 py-2 text-sm text-dark pointer-events-none">
               <LuMapPin className="text-gold" />
               <ResponsiveText text={card.location} mobile={card.locationMobile} />
             </span>
@@ -39,8 +39,11 @@ const StaysSection: React.FC<StaysProps> = ({ eyebrow, title, description, descr
             </p>
             <ul className="flex max-md:flex-nowrap flex-wrap gap-1.5 md:gap-2 mt-1">
               {card.features.map((f) => (
-                <li key={f.text} className="inline-flex items-center gap-1.5 md:gap-2 rounded-full bg-background px-3 md:px-3.5 py-2 text-[13px] md:text-sm text-dark whitespace-nowrap">
-                  <span className="text-gold">{f.icon}</span>
+                <li
+                  key={f.text}
+                  className="group/chip inline-flex items-center gap-1.5 md:gap-2 rounded-full bg-background px-3 md:px-3.5 py-2 text-[13px] md:text-sm text-dark whitespace-nowrap cursor-default transition-all duration-300 hover:bg-dark hover:text-white hover:-translate-y-0.5 hover:shadow-[0_8px_18px_rgba(26,27,26,0.18)]"
+                >
+                  <span className="text-gold transition-transform duration-300 group-hover/chip:scale-125">{f.icon}</span>
                   <ResponsiveText text={f.text} mobile={f.textMobile} />
                 </li>
               ))}

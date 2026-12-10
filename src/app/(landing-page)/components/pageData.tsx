@@ -41,14 +41,20 @@ const a = (hash: string) => `/assets/${hash}.jpg`;
 
 export const landingPageData = {
   hero: {
-    image: a("0ae3f4ec30a752f808b9df52c4ed83ba"),
-    alt: "Private pool at Samvasa by the Sea, lit up at dusk",
+    slides: [
+      { src: a("0ae3f4ec30a752f808b9df52c4ed83ba"), alt: "Private pool at Samvasa by the Sea, lit up at dusk" },
+      { src: a("f6613dc86e7d2f3e9fc43200a68b5096"), alt: "Private pool lined with coconut palms" },
+      { src: a("314ee5f2e20cfa679f3cc32225e7ec14"), alt: "The villa on its lawn" },
+      { src: a("72d9035607b8124cb4f2228e43c0790b"), alt: "Dining table on the shaded verandah" },
+      { src: a("3759374b83aca7e1bb5ce0728a11d577"), alt: "The villa at dusk" },
+    ],
     logo: "/assets/6c29cdea1d9a7844e2b8a1bd24642f2b.png",
     eyebrow: "Samvasa by the Sea · Private villa on the ECR",
     title: "A private pool villa on the ECR, all to yourselves",
     description:
       "About 20 acres of farmland at Marakkanam, a private pool and an in-house chef, for your group of up to 12.",
-    bookUrl: contact.bookVilla,
+    // TODO: point back to the booking engine once WhatsApp booking is no longer needed
+    bookUrl: contact.waText("Hi Samvasa, I'd like to book a stay"),
     chips: [
       { icon: <LuStar />, text: "4.4 on Google" },
       { icon: <LuTag />, text: "From ₹18,500 a night" },
@@ -88,8 +94,8 @@ export const landingPageData = {
         ],
         price: "From ₹18,500",
         priceNote: "/ night + taxes",
-        photos: "#villa",
-        book: contact.bookVilla,
+        photos: "#villa-gallery",
+        book: contact.waText("Hi Samvasa, I'd like to book Samvasa by the Sea"),
       },
       {
         image: a("ed7086f1f111c3ac2980932381abe19b"),
@@ -108,8 +114,8 @@ export const landingPageData = {
         ],
         price: "From ₹3,000",
         priceNote: "/ night · room only",
-        photos: "#city",
-        book: contact.bookCity,
+        photos: "#city-gallery",
+        book: contact.waText("Hi Samvasa, I'd like to book a room at Samvasa City Edition"),
       },
     ],
   },
@@ -295,10 +301,14 @@ export const landingPageData = {
     eyebrow: "What guests say",
     rating: "4.4",
     ratingLabel: "Guest rating on Google · Samvasa by the Sea",
-    // TODO: replace with real Google reviews
     items: [
-      { name: "Lorem Ipsum", text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua, ut enim ad minim veniam.", source: "Google review" },
-      { name: "Dolor Sitamet", text: "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident.", source: "Google review" },
+      { name: "Sasi Venkatesh M", text: "Beautiful property, we visited as a group of 11 people and had a great stay at this place. Well maintained, clean toilets and bed. The care takers were so kind and helpful throughout our stay.", source: "Google review" },
+      { name: "Mathangi Au", text: "Best hangout place for weekend with family. The rooms and facilities gave a luxury feel. Created lot of beautiful memories. House keeping and service gave special feel to all of us. The chef gave a tasty and hygienic food.", source: "Google review" },
+      { name: "Anchal Agarwal", text: "Beautiful property located by the sea. Very aesthetically done up with courteous staff. The food was fabulous and made as per our requirements. We had fun in the pool along with visiting the paddy fields and the beach. Pondicherry is also 45 mins away. Highly recommend if you want to take a break and relax for a couple of days.", source: "Google review" },
+      { name: "Ankit Agarwal", text: "We have been to Samvasa three times already and it's been a thoroughly enjoyable experience. It was the perfect getaway for a break in close proximity to Pondicherry and Auroville which is an added bonus!! The house is stunning with beautifully designed rooms and the surrounding farms, beach and the pool are a great way to unwind! The food was probably the highlight of it all. Loved every meal that was prepared by the chef, catering to our dietary requirements. The staff was extremely warm and welcoming and can't wait to go back for another trip!!", source: "Google review" },
+      { name: "Jana Zbacnik", text: "This property is a true gem, boasting superb architecture and exquisite décor that seamlessly blend luxury with comfort. Nestled in a serene location, it offers an atmosphere of complete tranquillity, perfect for relaxation. The close access to the sea adds a touch of magic, making it an ideal retreat for beach lovers and anyone seeking a peaceful escape.", source: "Google review" },
+      { name: "Avanti Pethe", text: "Wonderful stay in a beautiful setting. The hospitality, food and amenities including the swimming pool made our holiday memorable! A great stay option if visiting Pondicherry / ECR / Auroville. Must visit!", source: "Google review" },
+      { name: "Varun Alagar", text: "This place is an experience-getaway. Best location with almost a private beach. Beautiful architecture and peaceful farms around.", source: "Google review" },
     ],
   },
 

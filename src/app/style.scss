@@ -88,9 +88,63 @@ $ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   }
 }
 
+// form fields: soft lift + gold edge on hover, white with gold border while typing
+.fld {
+  transition:
+    border-color 0.3s ease,
+    background-color 0.3s ease,
+    transform 0.3s $ease-out,
+    box-shadow 0.3s ease;
+}
+
+@media (hover: hover) {
+  .fld:hover {
+    border-color: color-mix(in srgb, var(--gold) 55%, transparent);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(26, 27, 26, 0.08);
+  }
+}
+
 .fld:focus-within {
   border-color: var(--gold) !important;
   background: #fff !important;
+}
+
+// dropdowns, popup form and photo viewer open with a short fade / pop
+@keyframes fx-pop {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fx-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.dropdown-pop {
+  animation: fx-pop 0.25s $ease-out;
+}
+
+.modal-fade {
+  animation: fx-fade 0.3s ease;
+}
+
+.modal-pop {
+  animation: fx-pop 0.45s $ease-out;
+}
+
+.lightbox-img {
+  animation: fx-fade 0.45s ease;
 }
 
 // page-wide entrance motion: soft fade-up on scroll (see ScrollReveal.tsx)
@@ -128,15 +182,7 @@ $ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   }
 }
 
-// hero on load: text lines rise one after another, photo settles from a slight zoom
-@keyframes hero-zoom {
-  from {
-    transform: scale(1.08);
-  }
-  to {
-    transform: scale(1);
-  }
-}
+// hero on load: text lines rise one after another
 
 .hero-stagger > * {
   animation: fx-fade-up 0.9s $ease-out backwards;
@@ -147,9 +193,35 @@ $ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   }
 }
 
-.hero-image {
-  animation: hero-zoom 1.8s $ease-out backwards;
+// hero slider: photos cross-fade, each slowly zooming in. The outgoing photo keeps
+// the same animation (`is-prev`) so it doesn't snap back while fading out.
+@keyframes hero-kenburns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.15);
+  }
 }
+
+.hero-slide {
+  opacity: 0;
+  transition: opacity 1.4s ease;
+  &.is-active {
+    opacity: 1;
+  }
+  &.is-active img,
+  &.is-prev img {
+    animation: hero-kenburns 8s linear forwards;
+  }
+}
+
+// reviews: faded at top and bottom (scrolling itself is AutoScroll.tsx)
+.reviews-marquee {
+  mask-image: linear-gradient(180deg, transparent 0, #000 8%, #000 92%, transparent 100%);
+}
+
+
 
 
 // design icons are thin line icons (1.5 stroke); lucide ships with 2

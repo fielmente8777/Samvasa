@@ -30,11 +30,12 @@ interface Props {
 
 // design: grey rounded tile, icon on the left, small green label above the input
 const fieldClass =
-  "fld flex items-center gap-3 min-h-14 md:min-h-16 px-4 md:px-[18px] py-2.5 bg-background rounded-2xl border border-transparent transition-colors cursor-text";
+  "fld flex items-center gap-3 min-h-14 md:min-h-16 px-4 md:px-[18px] py-2.5 bg-background rounded-2xl border border-transparent cursor-text";
 const labelClass = "text-[11px] uppercase tracking-[0.1em] font-semibold text-green";
-// native date input: full "dd/mm/yyyy" fits, and a click anywhere opens the calendar
+// native date input: full "dd/mm/yyyy" fits, and a click anywhere opens the calendar.
+// On mobile the calendar icon is hidden so the date isn't cut off (tapping still opens the picker).
 const dateClass =
-  "w-full min-w-0 h-6 p-0 bg-transparent text-sm md:text-[15px] text-dark focus:outline-none cursor-pointer [&::-webkit-datetime-edit]:p-0 [&::-webkit-datetime-edit-fields-wrapper]:p-0 [&::-webkit-calendar-picker-indicator]:m-0 [&::-webkit-calendar-picker-indicator]:p-0 [&::-webkit-calendar-picker-indicator]:ml-1 [&::-webkit-calendar-picker-indicator]:cursor-pointer";
+  "w-full min-w-0 h-6 p-0 bg-transparent text-sm md:text-[15px] text-dark focus:outline-none cursor-pointer [&::-webkit-datetime-edit]:p-0 [&::-webkit-datetime-edit-fields-wrapper]:p-0 [&::-webkit-calendar-picker-indicator]:m-0 [&::-webkit-calendar-picker-indicator]:p-0 [&::-webkit-calendar-picker-indicator]:ml-1 [&::-webkit-calendar-picker-indicator]:cursor-pointer max-md:[&::-webkit-calendar-picker-indicator]:hidden";
 const openPicker = (e: React.MouseEvent<HTMLInputElement>) => {
   try {
     e.currentTarget.showPicker();
@@ -148,6 +149,72 @@ const GuestPicker = ({ onChange, className = "" }: { onChange: (v: string) => vo
   );
 };
 
+// custom dropdown: the native <select> list sits flush to the edge with no padding
+const StayPicker = ({ value, onChange, className = "" }: { value: string; onChange: (v: string) => void; className?: string }) => {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const close = (e: MouseEvent) => {
+      if (!ref.current?.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("mousedown", close);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", close);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  return (
+    <div ref={ref} className={`relative ${className}`}>
+      <button
+        type="button"
+        onClick={() => setOpen(!open)}
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        className={`${fieldClass} w-full text-left cursor-pointer`}
+      >
+        <span className="text-gold text-lg shrink-0">
+          <LuHouse />
+        </span>
+        <span className="flex flex-col gap-0.5 flex-1 min-w-0">
+          <span className={labelClass}>Stay</span>
+          <span className="flex items-center gap-2 h-6 text-[15px] md:text-base text-dark">
+            <span className="truncate">{value}</span>
+            <IoIosArrowDown className={`ml-auto text-sm shrink-0 transition-transform ${open ? "rotate-180" : ""}`} />
+          </span>
+        </span>
+      </button>
+      {open && (
+        <ul
+          role="listbox"
+          className="dropdown-pop absolute left-0 top-full mt-2 z-30 w-full min-w-64 rounded-2xl bg-background2 border border-line shadow-[0_16px_40px_rgba(26,27,26,0.15)] p-2 flex flex-col gap-1"
+        >
+          {stayOptions.map((o) => (
+            <li key={o} role="option" aria-selected={o === value}>
+              <button
+                type="button"
+                onClick={() => {
+                  onChange(o);
+                  setOpen(false);
+                }}
+                className={`w-full text-left rounded-xl px-4 py-3 text-[15px] transition-colors ${
+                  o === value ? "bg-dark text-white" : "text-dark hover:bg-background"
+                }`}
+              >
+                {o}
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+};
+
 const EnquiryForm: React.FC<Props> = ({
   title = "Plan your stay",
   subtitle = "Dates and rates, answered on WhatsApp",
@@ -200,20 +267,7 @@ const EnquiryForm: React.FC<Props> = ({
           <Field label="Email" icon={<LuMail />} error={errors.email} className="col-span-2">
             <input name="email" type="email" autoComplete="email" className={inputClass} placeholder="you@email.com" value={formData.email} onChange={handleChange} />
           </Field>
-          <Field label="Stay" icon={<LuHouse />} className="col-span-2">
-            <span className="relative flex items-center">
-              <select
-                value={formData.stay || stayOptions[0]}
-                onChange={(e) => setFieldValue("stay", e.target.value)}
-                className={`${inputClass} appearance-none pr-5 cursor-pointer`}
-              >
-                {stayOptions.map((o) => (
-                  <option key={o}>{o}</option>
-                ))}
-              </select>
-              <IoIosArrowDown className="absolute right-0 pointer-events-none text-sm" />
-            </span>
-          </Field>
+          <StayPicker className="col-span-2" value={formData.stay || stayOptions[0]} onChange={(v) => setFieldValue("stay", v)} />
           <Field label="Check-in" icon={<LuCalendarDays />} error={errors.checkIn} className="max-lg:col-span-1" compact>
             <input name="checkIn" type="date" min={minDate} onClick={openPicker} className={dateClass} value={formData.checkIn} onChange={handleChange} />
           </Field>

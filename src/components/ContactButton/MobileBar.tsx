@@ -20,7 +20,7 @@ const MobileBar = () => {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  if (pathName === "/thank-you/") return null;
+  if (pathName?.replace(/\/$/, "") === "/thank-you") return null;
 
   const icon = "h-[52px] rounded-full bg-background text-dark flex items-center justify-center";
 
@@ -39,7 +39,7 @@ const MobileBar = () => {
           <WhatsAppIcon />
         </Link>
         <Link
-          href={contact.bookVilla}
+          href={contact.waText("Hi Samvasa, I'd like to book a stay")}
           target="_blank"
           rel="noreferrer"
           className="h-[52px] rounded-full bg-gold text-dark text-[17px] flex items-center justify-center gap-2"

@@ -5,6 +5,7 @@ import "./style.scss";
 import { WebProvider } from "../context-api/WebContext";
 import LandingFooter from "../components/footer/LandingFooter";
 import MobileBar from "../components/ContactButton/MobileBar";
+import FormPopUp from "../components/forms/FormPopUp";
 
 const marcellus = Marcellus({
   variable: "--font-marcellus",
@@ -46,6 +47,7 @@ export default function RootLayout({
           {children}
           <LandingFooter />
           <MobileBar />
+          <FormPopUp />
         </WebProvider>
       </body>
     </html>
