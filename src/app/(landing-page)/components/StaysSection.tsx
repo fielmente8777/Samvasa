@@ -4,7 +4,7 @@ import NameBadge from "@/components/NameBadge";
 import { SectionWithContainer } from "@/components/sectionComponants";
 import { SectionHeading } from "@/components/typography";
 import ResponsiveText from "@/components/ResponsiveText";
-import ZoomImage from "@/components/ZoomImage";
+import ImageSlider from "@/components/ImageSlider";
 import Link from "next/link";
 import { LuMapPin } from "react-icons/lu";
 import { landingPageData } from "./pageData";
@@ -25,9 +25,9 @@ const StaysSection: React.FC<StaysProps> = ({ eyebrow, title, description, descr
           className="group/card bg-background2 rounded-3xl md:rounded-[28px] overflow-hidden flex flex-col shadow-[0_20px_60px_rgba(26,27,26,0.07)] transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-2 hover:shadow-[0_34px_80px_rgba(26,27,26,0.16)]"
         >
           <div className="relative h-60 md:h-80 lg:h-[380px]">
-            <ZoomImage src={card.image} alt={card.name} className="absolute! inset-0" />
+            <ImageSlider images={card.images} sizes="(max-width: 768px) 100vw, 50vw" className="absolute! inset-0" />
             {/* location label over the photo */}
-            <span className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full bg-white/92 px-4 py-2 text-sm text-dark pointer-events-none">
+            <span className="absolute z-20 left-4 top-4 inline-flex items-center gap-2 rounded-full bg-white/92 px-4 py-2 text-sm text-dark pointer-events-none">
               <LuMapPin className="text-gold" />
               <ResponsiveText text={card.location} mobile={card.locationMobile} />
             </span>

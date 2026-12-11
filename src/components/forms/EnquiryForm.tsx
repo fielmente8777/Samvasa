@@ -6,6 +6,8 @@ import { IoIosArrowDown } from "react-icons/io";
 import {
   LuCalendarCheck,
   LuCalendarDays,
+  LuChevronLeft,
+  LuChevronRight,
   LuGift,
   LuHouse,
   LuMail,
@@ -32,15 +34,6 @@ interface Props {
 const fieldClass =
   "fld flex items-center gap-3 min-h-14 md:min-h-16 px-4 md:px-[18px] py-2.5 bg-background rounded-2xl border border-transparent cursor-text";
 const labelClass = "text-[11px] uppercase tracking-[0.1em] font-semibold text-green";
-// native date input: full "dd/mm/yyyy" fits, and a click anywhere opens the calendar.
-// On mobile the calendar icon is hidden so the date isn't cut off (tapping still opens the picker).
-const dateClass =
-  "w-full min-w-0 h-6 p-0 bg-transparent text-sm md:text-[15px] text-dark focus:outline-none cursor-pointer [&::-webkit-datetime-edit]:p-0 [&::-webkit-datetime-edit-fields-wrapper]:p-0 [&::-webkit-calendar-picker-indicator]:m-0 [&::-webkit-calendar-picker-indicator]:p-0 [&::-webkit-calendar-picker-indicator]:ml-1 [&::-webkit-calendar-picker-indicator]:cursor-pointer max-md:[&::-webkit-calendar-picker-indicator]:hidden";
-const openPicker = (e: React.MouseEvent<HTMLInputElement>) => {
-  try {
-    e.currentTarget.showPicker();
-  } catch {}
-};
 const inputClass =
   "w-full min-w-0 h-6 bg-transparent text-[15px] md:text-base text-dark placeholder:text-[#7A7A7A] focus:outline-none";
 
@@ -215,16 +208,214 @@ const StayPicker = ({ value, onChange, className = "" }: { value: string; onChan
   );
 };
 
+// dates travel as "YYYY-MM-DD" strings (what the booking API takes); built from local parts, no timezone shifts
+const pad = (n: number) => String(n).padStart(2, "0");
+const toKey = (y: number, m: number, d: number) => `${y}-${pad(m + 1)}-${pad(d)}`;
+const parseKey = (k: string) => {
+  const [y, m, d] = k.split("-").map(Number);
+  return { y, m: m - 1, d };
+};
+const nextDay = (k: string) => {
+  const { y, m, d } = parseKey(k);
+  const t = new Date(y, m, d + 1);
+  return toKey(t.getFullYear(), t.getMonth(), t.getDate());
+};
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const WEEKDAYS = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
+const formatDate = (k: string) => {
+  const { y, m, d } = parseKey(k);
+  return `${pad(d)}-${pad(m + 1)}-${y}`;
+};
+
+// the month grid; mounted only while open, so it starts on the picked date's month (else the first allowed one)
+const Calendar = ({
+  label,
+  value,
+  min,
+  rangeStart,
+  rangeEnd,
+  className,
+  onPick,
+}: {
+  label: string;
+  value: string;
+  min?: string;
+  rangeStart?: string;
+  rangeEnd?: string;
+  className: string;
+  onPick: (v: string) => void;
+}) => {
+  const [view, setView] = useState(() => {
+    const base = value || min;
+    if (base) {
+      const { y, m } = parseKey(base);
+      return { y, m };
+    }
+    const t = new Date();
+    return { y: t.getFullYear(), m: t.getMonth() };
+  });
+  const minMonth = min ? parseKey(min) : null;
+  const atMinMonth = !!(minMonth && view.y === minMonth.y && view.m === minMonth.m);
+  const shift = (step: number) =>
+    setView((v) => {
+      const t = new Date(v.y, v.m + step, 1);
+      return { y: t.getFullYear(), m: t.getMonth() };
+    });
+  const navBtn =
+    "w-9 h-9 rounded-full border border-dark/20 text-dark flex items-center justify-center transition-colors hover:bg-dark hover:text-white disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-dark";
+
+  return (
+    <div
+      role="dialog"
+      aria-label={`Choose ${label.toLowerCase()} date`}
+      className={`dropdown-pop absolute top-full mt-2 z-30 w-[300px] rounded-2xl bg-background2 border border-line shadow-[0_16px_40px_rgba(26,27,26,0.15)] p-4 ${className}`}
+    >
+      <div className="flex items-center justify-between mb-3">
+        <button type="button" aria-label="Previous month" className={navBtn} disabled={atMinMonth} onClick={() => shift(-1)}>
+          <LuChevronLeft />
+        </button>
+        <p className="font-primary text-lg text-dark">
+          {MONTHS[view.m]} {view.y}
+        </p>
+        <button type="button" aria-label="Next month" className={navBtn} onClick={() => shift(1)}>
+          <LuChevronRight />
+        </button>
+      </div>
+      <div className="grid grid-cols-7 gap-y-1 text-center">
+        {WEEKDAYS.map((w) => (
+          <span key={w} className="text-[11px] uppercase tracking-[0.1em] font-semibold text-green py-1">
+            {w}
+          </span>
+        ))}
+        {Array.from({ length: new Date(view.y, view.m, 1).getDay() }, (_, i) => (
+          <span key={`pad-${i}`} />
+        ))}
+        {Array.from({ length: new Date(view.y, view.m + 1, 0).getDate() }, (_, i) => {
+          const key = toKey(view.y, view.m, i + 1);
+          const disabled = !!min && key < min;
+          const selected = key === value;
+          const edge = key === rangeStart || key === rangeEnd;
+          const inRange = !!rangeStart && !!rangeEnd && key > rangeStart && key < rangeEnd;
+          return (
+            <button
+              key={key}
+              type="button"
+              disabled={disabled}
+              aria-pressed={selected}
+              onClick={() => onPick(key)}
+              className={`h-9 rounded-full text-sm transition-colors ${
+                selected
+                  ? "bg-dark text-white"
+                  : edge
+                    ? "bg-gold text-dark"
+                    : inRange
+                      ? "bg-gold/25 text-dark"
+                      : disabled
+                        ? "text-dark/25 cursor-not-allowed"
+                        : "text-dark hover:bg-background"
+              } ${key === min && !rangeStart && !selected ? "ring-1 ring-gold" : ""}`}
+            >
+              {i + 1}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+};
+
+// calendar popover in the same card style as the Stay / Guests dropdowns
+const DatePicker = ({
+  label,
+  value,
+  min,
+  rangeStart,
+  rangeEnd,
+  open,
+  onOpenChange,
+  onChange,
+  error,
+  className = "",
+  popClassName = "left-0",
+}: {
+  label: string;
+  value: string;
+  min?: string;
+  rangeStart?: string;
+  rangeEnd?: string;
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  onChange: (v: string) => void;
+  error?: string;
+  className?: string;
+  popClassName?: string;
+}) => {
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const close = (e: MouseEvent) => {
+      if (!ref.current?.contains(e.target as Node)) onOpenChange(false);
+    };
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onOpenChange(false);
+    document.addEventListener("mousedown", close);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", close);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open, onOpenChange]);
+
+  return (
+    <div ref={ref} className={`relative flex flex-col gap-1 ${className}`}>
+      <button
+        type="button"
+        onClick={() => onOpenChange(!open)}
+        aria-haspopup="dialog"
+        aria-expanded={open}
+        className={`${fieldClass} gap-2! px-3! md:px-3.5! w-full text-left cursor-pointer ${open ? "border-gold!" : ""}`}
+      >
+        <span className="text-gold text-lg shrink-0">
+          <LuCalendarDays />
+        </span>
+        <span className="flex flex-col gap-0.5 flex-1 min-w-0">
+          <span className={labelClass}>{label}</span>
+          <span className={`h-6 truncate text-[15px] md:text-base ${value ? "text-dark" : "text-[#7A7A7A]"}`}>
+            {value ? formatDate(value) : "dd-mm-yyyy"}
+          </span>
+        </span>
+      </button>
+      {error && <p className="text-red-700 text-xs">{error}</p>}
+
+      {open && (
+        <Calendar
+          label={label}
+          value={value}
+          min={min}
+          rangeStart={rangeStart}
+          rangeEnd={rangeEnd}
+          className={popClassName}
+          onPick={(v) => {
+            onChange(v);
+            onOpenChange(false);
+          }}
+        />
+      )}
+    </div>
+  );
+};
+
 const EnquiryForm: React.FC<Props> = ({
   title = "Plan your stay",
   subtitle = "Dates and rates, answered on WhatsApp",
   className = "",
 }) => {
   const { isSubmitting, errors, handleSubmit, formData, handleChange, setFieldValue } =
-    useBookingForm({ includeCheckIn: true, includeCheckOut: true });
+    useBookingForm({ includeCheckIn: true, includeCheckOut: true, defaults: { stay: stayOptions[0] } });
 
   // read the clock after mount: Cache Components blocks `new Date()` during prerender
   const [minDate, setMinDate] = useState<string | undefined>();
+  const [openDate, setOpenDate] = useState<"in" | "out" | null>(null);
   useEffect(() => {
     setMinDate(getDateInputLimits({ showPast: false, showFuture: true }).min);
   }, []);
@@ -268,20 +459,36 @@ const EnquiryForm: React.FC<Props> = ({
             <input name="email" type="email" autoComplete="email" className={inputClass} placeholder="you@email.com" value={formData.email} onChange={handleChange} />
           </Field>
           <StayPicker className="col-span-2" value={formData.stay || stayOptions[0]} onChange={(v) => setFieldValue("stay", v)} />
-          <Field label="Check-in" icon={<LuCalendarDays />} error={errors.checkIn} className="max-lg:col-span-1" compact>
-            <input name="checkIn" type="date" min={minDate} onClick={openPicker} className={dateClass} value={formData.checkIn} onChange={handleChange} />
-          </Field>
-          <Field label="Check-out" icon={<LuCalendarDays />} error={errors.checkOut} className="max-lg:col-span-1" compact>
-            <input
-              name="checkOut"
-              type="date"
-              min={formData.checkIn || minDate}
-              onClick={openPicker}
-              className={dateClass}
-              value={formData.checkOut}
-              onChange={handleChange}
-            />
-          </Field>
+          <DatePicker
+            label="Check-in"
+            value={formData.checkIn || ""}
+            min={minDate}
+            rangeStart={formData.checkIn}
+            rangeEnd={formData.checkOut}
+            open={openDate === "in"}
+            onOpenChange={(o) => setOpenDate(o ? "in" : null)}
+            onChange={(v) => {
+              setFieldValue("checkIn", v);
+              // check-out must stay after check-in; then go straight to picking it
+              if (formData.checkOut && formData.checkOut <= v) setFieldValue("checkOut", "");
+              setTimeout(() => setOpenDate("out"), 0);
+            }}
+            error={errors.checkIn}
+            className="max-lg:col-span-1"
+          />
+          <DatePicker
+            label="Check-out"
+            value={formData.checkOut || ""}
+            min={formData.checkIn ? nextDay(formData.checkIn) : minDate}
+            rangeStart={formData.checkIn}
+            rangeEnd={formData.checkOut}
+            open={openDate === "out"}
+            onOpenChange={(o) => setOpenDate(o ? "out" : null)}
+            onChange={(v) => setFieldValue("checkOut", v)}
+            error={errors.checkOut}
+            className="max-lg:col-span-1"
+            popClassName="right-0 lg:right-auto lg:left-0"
+          />
           <GuestPicker className="col-span-2" onChange={(v) => setFieldValue("guests", v)} />
           <button
             type="submit"

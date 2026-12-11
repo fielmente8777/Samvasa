@@ -107,6 +107,15 @@ const Gallery: React.FC<GalleryProps> = ({ id, title, titleMobile, categories })
   const [viewing, setViewing] = useState<number | null>(null);
   const photos = categories[active] ?? categories[keys[0]];
   const close = useCallback(() => setViewing(null), []);
+  // desktop grid: first tile is 2x2, the rest fill 4 columns; widen the last tile so the final row has no gap
+  // (2 or 3 photos: share the 2x2 space beside the first tile instead)
+  const gap = (4 - ((photos.length - 1) % 4)) % 4;
+  const tileSpan = (i: number) => {
+    if (i === 0) return "md:col-span-2 md:row-span-2";
+    if (photos.length === 2) return "md:col-span-2 md:row-span-2";
+    if (photos.length === 3) return "md:col-span-2";
+    return i === photos.length - 1 ? ["", "md:col-span-2", "md:col-span-3", "md:col-span-4"][gap] : "";
+  };
 
   return (
     <div id={id} className="flex flex-col pt-6 md:pt-10 border-t border-line scroll-mt-6">
@@ -150,7 +159,7 @@ const Gallery: React.FC<GalleryProps> = ({ id, title, titleMobile, categories })
             onClick={() => setViewing(i)}
             aria-label={`Open photo: ${p.alt}`}
             className={`relative shrink-0 basis-[290px] max-w-[80vw] h-[220px] md:h-auto md:basis-auto md:max-w-none snap-start rounded-[18px] md:rounded-[20px] overflow-hidden bg-[#E4E1D9] cursor-zoom-in animate-[fx-fade-up_0.6s_ease-out_backwards] ${
-              i === 0 ? "md:col-span-2 md:row-span-2" : ""
+              tileSpan(i)
             }`}
           >
             <ZoomImage

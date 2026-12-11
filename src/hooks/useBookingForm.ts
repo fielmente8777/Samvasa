@@ -32,6 +32,8 @@ interface UseBookingFormProps {
   includeMessage?: boolean;
   formHid?: string;
   onSubmitSuccess?: () => void;
+  // starting values, e.g. the stay the form shows pre-selected
+  defaults?: Partial<BookingFormData>;
 }
 
 const initialFormData: BookingFormData = {
@@ -53,10 +55,11 @@ const useBookingForm = ({
   includeMessage,
   formHid,
   onSubmitSuccess,
+  defaults,
 }: UseBookingFormProps) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState(false);
-  const [formData, setFormData] = useState<BookingFormData>(initialFormData);
+  const [formData, setFormData] = useState<BookingFormData>(() => ({ ...initialFormData, ...defaults }));
   const [errors, setErrors] = useState<FormErrors>({});
 
   const debouncedEmail = useDebounce(formData.email, 500);
@@ -153,7 +156,9 @@ const useBookingForm = ({
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) => {
-    const { name, value } = e.target;
+    const { name } = e.target;
+    // phone: keep digits only, so "98400 00000" is accepted
+    const value = name === "phone" ? e.target.value.replace(/\D/g, "") : e.target.value;
     setFormData((prevFormData) => ({
       ...prevFormData,
       [name]: value,
@@ -183,7 +188,7 @@ const useBookingForm = ({
 
   // reset form
   const resetForm = () => {
-    setFormData(initialFormData);
+    setFormData({ ...initialFormData, ...defaults });
     setErrors({});
   };
 
