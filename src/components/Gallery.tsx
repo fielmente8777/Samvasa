@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { LuChevronLeft, LuChevronRight, LuLayoutGrid, LuX } from "react-icons/lu";
+import AutoSlideRow from "./AutoSlideRow";
 import ZoomImage from "./ZoomImage";
 
 type Photo = { src: string; alt: string };
@@ -148,8 +149,9 @@ const Gallery: React.FC<GalleryProps> = ({ id, title, titleMobile, categories })
         </div>
       </div>
 
-      <div
+      <AutoSlideRow
         key={active}
+        cloneClassName="md:hidden"
         className="flex md:grid md:grid-cols-4 md:auto-rows-[180px] lg:auto-rows-[230px] gap-2.5 md:gap-3.5 overflow-x-auto md:overflow-visible hide-scroll snap-x snap-mandatory scroll-px-4 -mx-4 px-4 md:mx-0 md:px-0"
       >
         {photos.map((p, i) => (
@@ -170,7 +172,7 @@ const Gallery: React.FC<GalleryProps> = ({ id, title, titleMobile, categories })
             />
           </button>
         ))}
-      </div>
+      </AutoSlideRow>
       <p className="md:hidden mt-3 flex items-center gap-2 text-[13px]">
         <LuLayoutGrid className="text-gold" />
         Swipe for more photos · tap to enlarge

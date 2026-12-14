@@ -1,3 +1,4 @@
+import AutoSlideRow from "@/components/AutoSlideRow";
 import ResponsiveText from "@/components/ResponsiveText";
 import { SectionWithContainer } from "@/components/sectionComponants";
 import { landingPageData } from "./pageData";
@@ -7,7 +8,7 @@ type HighlightsProps = { items: typeof landingPageData.highlights };
 // desktop: 5-up grid; mobile: horizontal swipe row (as in the mobile design)
 const HighlightsSection: React.FC<HighlightsProps> = ({ items }) => (
   <SectionWithContainer defaultPadding={false} sectionClassName="pt-9 md:pt-14">
-    <ul className="flex lg:grid lg:grid-cols-5 gap-3 md:gap-4 overflow-x-auto lg:overflow-visible hide-scroll snap-x scroll-px-4 -mx-4 px-4 lg:mx-0 lg:px-0 pt-2 -mt-2 pb-4 -mb-4">
+    <AutoSlideRow as="ul" cloneClassName="lg:hidden" className="flex lg:grid lg:grid-cols-5 gap-3 md:gap-4 overflow-x-auto lg:overflow-visible hide-scroll snap-x scroll-px-4 -mx-4 px-4 lg:mx-0 lg:px-0 pt-2 -mt-2 pb-4 -mb-4">
       {items.map((item) => (
         <li
           key={item.title}
@@ -24,7 +25,7 @@ const HighlightsSection: React.FC<HighlightsProps> = ({ items }) => (
           </span>
         </li>
       ))}
-    </ul>
+    </AutoSlideRow>
   </SectionWithContainer>
 );
 

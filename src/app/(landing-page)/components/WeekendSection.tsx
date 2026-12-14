@@ -1,5 +1,6 @@
 import { Container, Section } from "@/components/sectionComponants";
 import { SectionHeading } from "@/components/typography";
+import AutoSlideRow from "@/components/AutoSlideRow";
 import Reveal from "@/components/Reveal";
 import ZoomImage from "@/components/ZoomImage";
 import { landingPageData } from "./pageData";
@@ -17,7 +18,7 @@ const WeekendSection: React.FC<WeekendProps> = ({ eyebrow, eyebrowMobile, title,
               <SectionHeading eyebrow={eyebrowMobile} title={titleMobile} description={description} light textCenter wrapperClassName="md:hidden" />
             </div>
             {/* desktop: 4-up; mobile: swipe row */}
-            <div className="flex lg:grid lg:grid-cols-4 gap-2.5 md:gap-[18px] overflow-x-auto hide-scroll snap-x scroll-px-4 -mx-4 px-4 lg:mx-0 lg:px-0">
+            <AutoSlideRow cloneClassName="lg:hidden" className="flex lg:grid lg:grid-cols-4 gap-2.5 md:gap-[18px] overflow-x-auto hide-scroll snap-x scroll-px-4 -mx-4 px-4 lg:mx-0 lg:px-0">
               {items.map((item) => (
                 <article
                   key={item.time}
@@ -39,7 +40,7 @@ const WeekendSection: React.FC<WeekendProps> = ({ eyebrow, eyebrowMobile, title,
                   </div>
                 </article>
               ))}
-            </div>
+            </AutoSlideRow>
           </Reveal>
         </Container>
       </div>
