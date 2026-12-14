@@ -147,7 +147,7 @@ export const landingPageData = {
       { label: "Check-out", value: "11 AM" },
       { label: "Guests", value: "Up to 12" },
     ],
-    book: { label: "Book the villa", link: contact.bookVilla },
+    book: { label: "Book the villa", link: "#form" },
     ask: {
       label: "Ask on WhatsApp",
       link: contact.waText("Hi Samvasa, I'd like dates and rates for the villa"),
@@ -275,7 +275,7 @@ export const landingPageData = {
       { label: "Guests", value: "Up to 3" },
       { label: "Check-in", value: "12 PM" },
     ],
-    book: { label: "Book City Edition", link: contact.bookCity },
+    book: { label: "Book City Edition", link: "#form" },
     call: { label: "Call to book", link: contact.callCta },
     galleryTitle: "Gallery · Samvasa City Edition",
     gallery: {
@@ -313,7 +313,7 @@ export const landingPageData = {
       { icon: <LuClock />, title: "Late checkout", text: "Stay on for one more swim or one more coffee.", textMobile: "One more swim before you go." },
       { icon: <LuMessageCircle />, title: "Talk to the host", text: "Dates, menus and plans, sorted on WhatsApp.", textMobile: "Plans sorted on WhatsApp." },
     ],
-    button: { label: "Book direct", link: contact.bookVilla },
+    button: { label: "Book direct", link: contact.waText("Hi Samvasa, I'd like to book direct") },
   },
 
   reviews: {

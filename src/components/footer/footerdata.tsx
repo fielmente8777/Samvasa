@@ -7,13 +7,13 @@ export const footerData = {
     {
       name: "Samvasa by the Sea",
       address: "Near Ayyanar Statue, Naravakkam Village, Viluppuram, Tamil Nadu 604303",
-      link: contact.bookVilla,
+      link: contact.waText("Hi Samvasa, I'd like to book Samvasa by the Sea"),
       cta: "Book the villa →",
     },
     {
       name: "Samvasa City Edition",
       address: "2nd Floor, 47, 7th St, J Block, Anna Nagar East, Chennai 600102",
-      link: contact.bookCity,
+      link: contact.waText("Hi Samvasa, I'd like to book a room at Samvasa City Edition"),
       cta: "Book a room →",
     },
   ],
