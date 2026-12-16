@@ -13,8 +13,8 @@ export const contact = {
   bookVilla: "https://bookingengine.stayflexi.com/?hotel_id=32905",
   bookCity: "https://bookingengine.stayflexi.com/?hotel_id=32906",
 
-  // formDomain: "Samvasa",
-  formDomain: "testmulti", //for testing
+  formDomain: "samvasabythesea",
+  // formDomain: "testmulti", //for testing
   formHid: "",
 };
 
