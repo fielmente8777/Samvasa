@@ -20,10 +20,54 @@ const jost = Jost({
   weight: ["400", "500", "600"],
 });
 
+const siteUrl = "https://www.samvasa.com";
+const siteTitle = "Samvasa | Private Pool Villa on ECR near Pondicherry";
+const siteDescription =
+  "Book Samvasa by the Sea, a private pool villa on 20 acres at Marakkanam on the ECR for up to 12 guests, or calm city rooms in Anna Nagar East, Chennai. Best rate when you book direct.";
+const ogImage = {
+  url: "/assets/915631ef5f7f7d34c02ca611a3f06de1.jpg",
+  alt: "Samvasa by the Sea: private pool lit up at dusk",
+};
+
 export const metadata: Metadata = {
-  title: "Samvasa | Private Pool Villa on the ECR & City Rooms in Anna Nagar",
-  description:
-    "A private pool villa on 20 acres at Marakkanam on the East Coast Road for up to 12 guests, and calm city rooms in Anna Nagar East. Book direct for the best rate and a late checkout.",
+  metadataBase: new URL(siteUrl),
+  title: siteTitle,
+  description: siteDescription,
+  keywords: [
+    "Samvasa",
+    "Samvasa by the Sea",
+    "Samvasa City Edition",
+    "private pool villa ECR",
+    "villa near Pondicherry",
+    "Marakkanam villa",
+    "farm stay ECR",
+    "villa for 12 guests near Chennai",
+    "weekend getaway from Chennai",
+    "rooms in Anna Nagar East",
+    "stay in Anna Nagar Chennai",
+  ],
+  applicationName: "Samvasa",
+  alternates: { canonical: "/" },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
+  },
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: "Samvasa",
+    locale: "en_IN",
+    title: siteTitle,
+    description: siteDescription,
+    images: [ogImage],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteTitle,
+    description: siteDescription,
+    images: [ogImage],
+  },
   // Google Search Console "HTML tag" verification
   verification: {
     google: "oKxSRb3bVWak-LcF5Higch9RFcijy0oqWIsC_W-dFrg",

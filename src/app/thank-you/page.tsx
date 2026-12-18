@@ -1,8 +1,15 @@
 import { WhatsAppIcon } from "@/components/buttons/LinkButton";
+import type { Metadata } from "next";
 import { contact } from "@/utils/constent";
 import Image from "next/image";
 import Link from "next/link";
 import { LuArrowLeft, LuCheck, LuPhone } from "react-icons/lu";
+
+// post-form page: keep it out of search results
+export const metadata: Metadata = {
+  title: "Thank you | Samvasa",
+  robots: { index: false, follow: false },
+};
 
 // full-screen photo with a dark wash, like the hero; the logo is white so it needs the dark backdrop
 export default function ThankYou() {
