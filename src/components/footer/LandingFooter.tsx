@@ -37,6 +37,10 @@ const LandingFooter = () => {
             <div key={stay.name} className="flex flex-col gap-3 text-base md:text-[17px]">
               <p className="font-primary text-2xl text-white">{stay.name}</p>
               <p>{stay.address}</p>
+              <Link href={stay.mapLink} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2.5 text-white hover:text-gold transition-colors w-fit">
+                <DirectionIcon />
+                Get Direction
+              </Link>
               <Link href={stay.link} target="_blank" rel="noreferrer" className="text-gold hover:text-white transition-colors w-fit">
                 {stay.cta}
               </Link>
@@ -70,5 +74,18 @@ const LandingFooter = () => {
     </footer>
   );
 };
+
+// same zigzag "get directions" arrow used in other projects' footers
+const DirectionIcon = () => (
+  <svg width={20} height={20} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="text-gold shrink-0" aria-hidden="true">
+    <path
+      d="M20.0031 14.9996C20.0031 14.9996 22.0021 13.5266 22.0021 12.9996C22.0021 12.4726 20.0021 10.9996 20.0021 10.9996M21.7771 12.8666C20.3651 13.1566 17.7191 13.2696 16.4091 10.8166C15.8661 9.95258 15.9681 8.50658 15.9681 6.86058C15.9341 6.19058 15.3621 4.96958 13.9301 5.00058C12.4981 5.03158 12.0281 6.20658 11.9721 6.79058V16.9016C11.9861 17.7536 11.4921 18.9986 9.97607 18.9986C8.49607 18.9986 7.91607 17.6866 8.04407 16.7036C8.39007 14.0396 7.58107 11.2466 4.08107 11.0026H1.99707"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+);
 
 export default LandingFooter;
